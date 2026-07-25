@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Climate Change and Health Dashboard — Biennium 2026–2027</title>
+    <style>
+        :root {
+            --bg-dark-teal: #0D3A40;
+            --bg-darker-teal: #08282C;
+            --accent-teal: #1E756C;
+            --accent-teal-hover: #268C81;
+            --accent-green: #326B54;
+            --accent-green-hover: #3E8267;
+            --light-bg: #F4F7F7;
+            --card-bg: #FFFFFF;
+            --card-subtle: #EBF2F2;
+            --card-green-subtle: #EBF3EF;
+            --badge-brown: #8C5A2B;
+            --text-main: #1C2D30;
+            --text-muted: #5A6E72;
+            --text-light: #E0ECEE;
+            --border-color: #D1DFDF;
+            --orange-alert-bg: #F8ECD9;
+            --orange-alert-text: #8A5000;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #061C1F;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Top Control Bar */
+        header.nav-header {
+            width: 100%;
+            max-width: 1280px;
+            background-color: var(--bg-darker-teal);
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .nav-btn {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 6px 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--accent-teal);
+        }
+
+        .slide-tabs {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: #A0B2B5;
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            background-color: var(--accent-teal);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* Deck Viewport Container */
+        .deck-container {
+            width: 100%;
+            max-width: 1280px;
+            min-height: 720px;
+            background-color: var(--light-bg);
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Base Slide Rules */
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            padding: 40px 48px 24px 48px;
+            min-height: 700px;
+            position: relative;
+        }
+
+        .slide.active {
+            display: flex !important;
+        }
+
+        /* Slide Headers */
+        .slide-header {
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .slide-header h1 {
+            font-size: 2.1rem;
+            color: var(--text-main);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .slide-header p.subtitle {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            font-style: italic;
+            margin-top: 4px;
+        }
+
+        .dots-indicator {
+            position: absolute;
+            top: 0;
+            right: 0;
+            display: flex;
+            gap: 8px;
+        }
+
+        .dot-teal { width: 14px; height: 14px; border-radius: 50%; background-color: var(--accent-teal); }
+        .dot-green { width: 14px; height: 14px; border-radius: 50%; background-color: var(--accent-green); }
+
+        .slide-footer-num {
+            position: absolute;
+            bottom: 12px;
+            right: 24px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* SLIDE 1: Cover Dashboard */
+        .slide-1-bg {
+            background-color: var(--bg-dark-teal);
+            color: #ffffff;
+            justify-content: space-between;
+            padding: 48px 48px 0 48px;
+        }
+
+        .cover-main-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+            margin-top: 30px;
+            margin-bottom: 30px;
+            flex-grow: 1;
+        }
+
+        .cover-content {
+            max-width: 680px; /* Previene el solapamiento con los botones */
+        }
+
+        .cover-title {
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            line-height: 1.15;
+        }
+
+        .cover-subtitle {
+            font-size: 1.6rem;
+            color: #B5D5D8;
+            font-weight: 400;
+            margin-bottom: 24px;
+        }
+
+        .cover-meta {
+            font-size: 1.05rem;
+            color: #8EB2B7;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        .cover-buttons {
+            display: flex;
+            gap: 32px;
+            flex-shrink: 0;
+            align-items: center;
+        }
+
+        .circle-btn-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .circle-btn-container:hover {
+            transform: scale(1.05);
+        }
+
+        .circle-btn {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+
+        .circle-btn.adaptation { background-color: var(--accent-teal); }
+        .circle-btn.mitigation { background-color: var(--accent-green); }
+
+        .circle-label {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .cover-footer {
+            background-color: #08262A;
+            margin: 0 -48px;
+            padding: 24px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            font-size: 0.9rem;
+            color: #92B3B7;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            gap: 40px;
+        }
+
+        .cover-footer .footer-left {
+            max-width: 820px;
+            line-height: 1.5;
+        }
+
+        .cover-footer .footer-right {
+            white-space: nowrap;
+            text-align: right;
+        }
+
+        .cover-footer strong { color: #ffffff; }
+
+        /* SLIDE 2: Logic Model */
+        .ocm-card {
+            background-color: var(--bg-dark-teal);
+            color: #ffffff;
+            border-radius: 8px;
+            padding: 24px 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .ocm-card h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .ocm-card p {
+            color: #B2D2D6;
+            font-size: 0.95rem;
+        }
+
+        .arrows-row {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 12px;
+        }
+
+        .arrow-up {
+            width: 0;
+            height: 0;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-bottom: 18px solid var(--accent-teal);
+        }
+        .arrow-up.green { border-bottom-color: var(--accent-green); }
+
+        .outputs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .output-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .output-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+        }
+
+        .output-card-header {
+            padding: 12px 20px;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .output-card-header.teal { background-color: var(--accent-teal); }
+        .output-card-header.green { background-color: var(--accent-green); }
+
+        .output-card-body {
+            padding: 24px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .output-card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .output-card-title.teal { color: var(--accent-teal); }
+        .output-card-title.green { color: var(--accent-green); }
+
+        .output-card-desc {
+            font-size: 1rem;
+            color: var(--text-main);
+            line-height: 1.5;
+            margin-bottom: 32px;
+        }
+
+        .output-card-footer {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .slide-2-footer {
+            margin-top: 32px;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        /* SLIDES 3 & 4: Process Flow Grid */
+        .process-flow-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr 1.3fr 1.2fr;
+            gap: 16px;
+            flex-grow: 1;
+        }
+
+        .flow-header {
+            padding: 10px;
+            color: #ffffff;
+            font-weight: 700;
+            text-align: center;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .flow-header.teal { background-color: var(--accent-teal); }
+        .flow-header.green { background-color: var(--accent-green); }
+
+        .flow-header::after {
+            content: "➔";
+            position: absolute;
+            right: -14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            z-index: 2;
+        }
+
+        .flow-column:last-child .flow-header::after { content: ""; }
+
+        .flow-card {
+            background-color: var(--card-subtle);
+            border-radius: 6px;
+            padding: 18px;
+            height: calc(100% - 48px);
+            font-size: 0.88rem;
+        }
+
+        .flow-card ul {
+            list-style: none;
+        }
+
+        .flow-card ul li {
+            position: relative;
+            padding-left: 14px;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .flow-card ul li::before {
+            content: "▪";
+            position: absolute;
+            left: 0;
+            color: var(--text-main);
+        }
+
+        .activity-group {
+            margin-bottom: 18px;
+        }
+
+        .activity-group-title {
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 0.92rem;
+        }
+
+        .activity-group-title.teal { color: var(--accent-teal); }
+        .activity-group-title.green { color: var(--accent-green); }
+
+        .indicator-item {
+            background-color: #ffffff;
+            border-radius: 6px;
+            padding: 12px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .indicator-pill-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .pill-code {
+            background-color: #ffffff;
+            border: 1px solid var(--border-color);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        .pill-badge {
+            color: #ffffff;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .pill-badge.teal { background-color: var(--accent-teal); }
+        .pill-badge.green { background-color: var(--accent-green); }
+        .pill-badge.brown { background-color: var(--badge-brown); }
+
+        .outcome-container {
+            background-color: var(--bg-dark-teal);
+            border-radius: 6px;
+            padding: 16px;
+            height: calc(100% - 48px);
+            color: #ffffff;
+        }
+
+        .outcome-box {
+            background-color: rgba(255,255,255,0.06);
+            border-radius: 6px;
+            padding: 14px;
+            margin-bottom: 14px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .outcome-box-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+        }
+
+        .outcome-code-pill {
+            background-color: #ffffff;
+            color: var(--text-main);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+
+        .outcome-target {
+            color: #A5C9CC;
+            font-style: italic;
+        }
+
+        .country-inline-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .country-pill-sm {
+            background-color: #ffffff;
+            border: 1px solid var(--border-color);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        /* SLIDE 5: Resources & Partnerships */
+        .resources-top-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 32px;
+            margin-bottom: 28px;
+        }
+
+        .funding-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .funding-tile {
+            background-color: var(--card-subtle);
+            padding: 16px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+        }
+
+        .chart-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .chart-row {
+            display: grid;
+            grid-template-columns: 180px 1fr 40px;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.82rem;
+        }
+
+        .chart-label { text-align: right; color: var(--text-main); }
+
+        .chart-bar-bg {
+            background-color: #E0ECEC;
+            height: 22px;
+            border-radius: 2px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .chart-bar-fill {
+            background-color: var(--accent-green);
+            height: 100%;
+            transition: width 0.6s cubic-bezier(0.1, 0.5, 0.1, 1);
+        }
+
+        .chart-val { font-weight: 700; font-size: 0.85rem; }
+
+        .chart-x-axis {
+            display: grid;
+            grid-template-columns: 180px 1fr 40px;
+            gap: 10px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .axis-ticks {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .countries-section h3 {
+            font-size: 1rem;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        .countries-grid {
+            display: grid;
+            grid-template-columns: repeat(15, 1fr);
+            gap: 6px;
+        }
+
+        .country-tile {
+            background-color: var(--card-subtle);
+            border: 1px solid var(--border-color);
+            padding: 8px 4px;
+            text-align: center;
+            border-radius: 4px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--accent-teal);
+            transition: background 0.2s;
+        }
+
+        .country-tile:hover {
+            background-color: var(--accent-teal);
+            color: #ffffff;
+        }
+
+        /* SLIDE 6: Baseline & Target Tracker */
+        .tracker-table-wrapper {
+            overflow-x: auto;
+            margin-bottom: 20px;
+        }
+
+        .tracker-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            background-color: #ffffff;
+        }
+
+        .tracker-table th {
+            background-color: var(--bg-dark-teal);
+            color: #ffffff;
+            text-align: left;
+            padding: 10px 12px;
+            font-weight: 600;
+        }
+
+        .tracker-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        .tracker-table tr:nth-child(even) {
+            background-color: #F8FAFA;
+        }
+
+        .callout-box {
+            background-color: var(--orange-alert-bg);
+            border-radius: 6px;
+            padding: 14px 18px;
+            font-size: 0.83rem;
+            color: var(--orange-alert-text);
+            line-height: 1.45;
+            margin-bottom: 16px;
+        }
+
+        .callout-box strong { color: #613800; }
+
+        .tracker-footer-text {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation Bar -->
+    <header class="nav-header">
+        <div class="nav-controls">
+            <button class="nav-btn" onclick="prevSlide()">◀ Anterior</button>
+            <button class="nav-btn" onclick="nextSlide()">Siguiente ▶</button>
+        </div>
+        <div class="slide-tabs">
+            <button class="tab-btn active" onclick="goToSlide(1)">1. Dashboard</button>
+            <button class="tab-btn" onclick="goToSlide(2)">2. Results Chain</button>
+            <button class="tab-btn" onclick="goToSlide(3)">3. Adaptation (1.2.1)</button>
+            <button class="tab-btn" onclick="goToSlide(4)">4. Mitigation (1.2.2)</button>
+            <button class="tab-btn" onclick="goToSlide(5)">5. Resources</button>
+            <button class="tab-btn" onclick="goToSlide(6)">6. Tracker</button>
+        </div>
+    </header>
+
+    <!-- Main Presentation Container -->
+    <main class="deck-container">
+
+        <!-- SLIDE 1: COVER / MAIN DASHBOARD -->
+        <section class="slide slide-1-bg active" id="slide-1">
+            <div class="cover-main-wrapper">
+                <div class="cover-content">
+                    <h1 class="cover-title">Climate Change and Health</h1>
+                    <h2 class="cover-subtitle">Dashboard — Biennium 2026–2027</h2>
+                    <p class="cover-meta">PAHO Strategic Plan 2026–2031 · Outcome 1.2 — Adaptation to and mitigation of climate change risks to health with equity</p>
+                </div>
+
+                <div class="cover-buttons">
+                    <div class="circle-btn-container" onclick="goToSlide(3)">
+                        <div class="circle-btn adaptation"></div>
+                        <span class="circle-label">Adaptation</span>
+                    </div>
+                    <div class="circle-btn-container" onclick="goToSlide(4)">
+                        <div class="circle-btn mitigation"></div>
+                        <span class="circle-label">Mitigation</span>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="cover-footer">
+                <div class="footer-left">
+                    <strong>Purpose of this dashboard:</strong> track how the Unit's resources and activities under the 2026–2027 biennial workplan translate into output and outcome results defined in the PAHO Strategic Plan 2026–2031.
+                </div>
+                <div class="footer-right">Prepared July 2026</div>
+            </footer>
+        </section>
+
+        <!-- SLIDE 2: LOGIC MODEL / RESULTS CHAIN -->
+        <section class="slide" id="slide-2">
+            <header class="slide-header">
+                <h1>How the Unit's Results Chain Fits Together</h1>
+                <p class="subtitle">One outcome, two outputs — the logic model behind every following slide</p>
+                <div class="dots-indicator">
+                    <div class="dot-teal"></div>
+                    <div class="dot-green"></div>
+                </div>
+            </header>
+
+            <div class="ocm-card">
+                <h2>OCM 1.2 — Adaptation to and mitigation of climate change risks to health, with equity</h2>
+                <p>Outcome indicators 1.2.1, 1.2.2 and 1.2.5 led by this unit · Target horizon 2031 · Reported annually or every 3 years, by indicator</p>
+            </div>
+
+            <div class="arrows-row">
+                <div class="arrow-up"></div>
+                <div class="arrow-up green"></div>
+            </div>
+
+            <div class="outputs-grid">
+                <!-- Output 1.2.1 Card -->
+                <div class="output-card" onclick="goToSlide(3)">
+                    <div class="output-card-header teal">Output 1.2.1</div>
+                    <div class="output-card-body">
+                        <div>
+                            <div class="output-card-title teal">Adaptation</div>
+                            <div class="output-card-desc">
+                                Countries and territories supported to adapt to the effects of climate change on health while reducing health inequities.
+                            </div>
+                        </div>
+                        <div class="output-card-footer">
+                            Indicators 1.2.1.a · b · c · Outcomes 1.2.1 · 1.2.2
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Output 1.2.2 Card -->
+                <div class="output-card" onclick="goToSlide(4)">
+                    <div class="output-card-header green">Output 1.2.2</div>
+                    <div class="output-card-body">
+                        <div>
+                            <div class="output-card-title green">Mitigation / Low-Carbon Health Systems</div>
+                            <div class="output-card-desc">
+                                Countries and territories supported to build low-carbon health systems aimed at achieving mitigation goals and reducing health inequities.
+                            </div>
+                        </div>
+                        <div class="output-card-footer">
+                            Indicators 1.2.2.a · b · Outcome 1.2.5
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-2-footer">
+                <strong>How to read this dashboard:</strong> each output has its own results-chain slide (Resources ➔ Activities ➔ Output Indicators ➔ Outcome Indicators), followed by a shared resources view and a baseline/target tracker.
+            </div>
+            <div class="slide-footer-num">2</div>
+        </section>
+
+        <!-- SLIDE 3: OUTPUT 1.2.1 ADAPTATION -->
+        <section class="slide" id="slide-3">
+            <header class="slide-header">
+                <h1>Output 1.2.1 — Adaptation</h1>
+                <p class="subtitle">Countries and territories supported to adapt to the effects of climate change on health while reducing health inequities</p>
+                <div class="dots-indicator">
+                    <div class="dot-teal"></div>
+                    <div class="dot-green"></div>
+                </div>
+            </header>
+
+            <div class="process-flow-grid">
+                <!-- Resources Column -->
+                <div class="flow-column">
+                    <div class="flow-header teal">Resources</div>
+                    <div class="flow-card">
+                        <ul>
+                            <li>Regional Advisor + technical team (CE unit)</li>
+                            <li>EU CARIFORUM Project</li>
+                            <li>GCF Caribbean, Argentina & Bolivia Projects</li>
+                            <li>Wellcome Trust grant</li>
+                            <li>ATACH Initiative</li>
+                            <li>WMO partnership (heat-health)</li>
+                            <li>PAHO Flexible Funds (FF)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Activities Column -->
+                <div class="flow-column">
+                    <div class="flow-header teal">Activities</div>
+                    <div class="flow-card">
+                        <div class="activity-group">
+                            <div class="activity-group-title teal">Governance & planning</div>
+                            <ul>
+                                <li>Caribbean & Andean Action Plans</li>
+                                <li>Belem Health Action Plan outreach</li>
+                                <li>HNAPs, V&As, country profiles</li>
+                            </ul>
+                        </div>
+                        <div class="activity-group">
+                            <div class="activity-group-title teal">Surveillance & early warning</div>
+                            <ul>
+                                <li>Data-analysis capacity building</li>
+                                <li>Climate-informed surveillance protocols</li>
+                                <li>Risk-communication strategies</li>
+                            </ul>
+                        </div>
+                        <div class="activity-group">
+                            <div class="activity-group-title teal">Heat-health</div>
+                            <ul>
+                                <li>Regional heat-health hub launch</li>
+                                <li>Heat-health early warning systems</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Output Indicators Column -->
+                <div class="flow-column">
+                    <div class="flow-header teal">Output Indicators</div>
+                    <div>
+                        <div class="indicator-item">
+                            <div class="indicator-pill-row">
+                                <span class="pill-code">1.2.1.a</span>
+                                <span class="pill-badge teal">Contribution</span>
+                            </div>
+                            <p style="font-size:0.8rem; color:var(--text-main);">Countries/territories provided technical cooperation to develop strategic documents on climate change impacts on health, including a health-equity assessment (HNAPs, NDC health chapters, V&As, country profiles).</p>
+                        </div>
+                        <div class="indicator-item">
+                            <div class="indicator-pill-row">
+                                <span class="pill-code">1.2.1.b</span>
+                                <span class="pill-badge teal">Contribution</span>
+                            </div>
+                            <p style="font-size:0.8rem; color:var(--text-main);">Countries/territories provided technical cooperation to strengthen climate and health surveillance systems.</p>
+                        </div>
+                        <div class="indicator-item">
+                            <div class="indicator-pill-row">
+                                <span class="pill-code">1.2.1.c</span>
+                                <span class="pill-badge teal">Change</span>
+                            </div>
+                            <p style="font-size:0.8rem; color:var(--text-main);">Countries/territories implementing plans, policies, programs and/or interventions to prepare health systems and reduce climate-related health risks.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Outcome Indicators Column -->
+                <div class="flow-column">
+                    <div class="flow-header teal">Outcome Indicators</div>
+                    <div class="outcome-container">
+                        <div class="outcome-box">
+                            <div class="outcome-box-header">
+                                <span class="outcome-code-pill">1.2.1</span>
+                                <span class="outcome-target">Target 2031</span>
+                            </div>
+                            <p style="font-size:0.8rem; line-height:1.4;">Number of countries/territories with capacity to address the health-related effects of climate change (health seat on inter-ministerial committee + trained focal point).</p>
+                        </div>
+                        <div class="outcome-box">
+                            <div class="outcome-box-header">
+                                <span class="outcome-code-pill">1.2.2</span>
+                                <span class="outcome-target">Target 2031</span>
+                            </div>
+                            <p style="font-size:0.8rem; line-height:1.4;">Number of countries/territories with capacities to monitor and track heat-health effects.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer-num">3</div>
+        </section>
+
+        <!-- SLIDE 4: OUTPUT 1.2.2 MITIGATION -->
+        <section class="slide" id="slide-4">
+            <header class="slide-header">
+                <h1>Output 1.2.2 — Mitigation & Low-Carbon Health Systems</h1>
+                <p class="subtitle">Countries and territories supported to build low-carbon health systems aimed at achieving mitigation goals and reducing health inequities</p>
+                <div class="dots-indicator">
+                    <div class="dot-teal"></div>
+                    <div class="dot-green"></div>
+                </div>
+            </header>
+
+            <div class="process-flow-grid">
+                <!-- Resources Column -->
+                <div class="flow-column">
+                    <div class="flow-header green">Resources</div>
+                    <div class="flow-card">
+                        <ul>
+                            <li>PASB status as GCF / Adaptation Fund delivery partner</li>
+                            <li>Health Care Without Harm (HCWH) partnership</li>
+                            <li>Track record in funding-proposal development</li>
+                            <li>ATACH Initiative</li>
+                            <li>EU CARIFORUM & GCF country projects</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Activities Column -->
+                <div class="flow-column">
+                    <div class="flow-header green">Activities</div>
+                    <div class="flow-card">
+                        <div class="activity-group">
+                            <div class="activity-group-title green">Carbon-footprint assessment</div>
+                            <ul>
+                                <li>Training + facility assessments with HCWH</li>
+                                <li>Road-map development for emission reduction</li>
+                            </ul>
+                        </div>
+                        <div class="activity-group">
+                            <div class="activity-group-title green">Resource mobilization</div>
+                            <ul>
+                                <li>Concept notes submitted to GCF</li>
+                                <li>Partnership with PAHO PHE program</li>
+                            </ul>
+                        </div>
+                        <div class="activity-group">
+                            <div class="activity-group-title green">Focus countries (2026–27)</div>
+                            <div class="country-inline-list">
+                                <span class="country-pill-sm">ARG</span><span class="country-pill-sm">BLZ</span><span class="country-pill-sm">BOL</span><span class="country-pill-sm">COL</span><span class="country-pill-sm">CUB</span><span class="country-pill-sm">DOM</span>
+                                <span class="country-pill-sm">DMA</span><span class="country-pill-sm">SLV</span><span class="country-pill-sm">JAM</span><span class="country-pill-sm">MEX</span><span class="country-pill-sm">PER</span>
+                                <span class="country-pill-sm">KNA</span><span class="country-pill-sm">TTO</span><span class="country-pill-sm">TCI</span><span class="country-pill-sm">VEN</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Output Indicators Column -->
+                <div class="flow-column">
+                    <div class="flow-header green">Output Indicators</div>
+                    <div>
+                        <div class="indicator-item">
+                            <div class="indicator-pill-row">
+                                <span class="pill-code">1.2.2.a</span>
+                                <span class="pill-badge green">Contribution</span>
+                            </div>
+                            <p style="font-size:0.8rem; color:var(--text-main);">Countries/territories directly supported by PASB in the assessment of carbon emissions from health care facilities.</p>
+                        </div>
+                        <div class="indicator-item">
+                            <div class="indicator-pill-row">
+                                <span class="pill-code">1.2.2.b</span>
+                                <span class="pill-badge green">Change</span>
+                            </div>
+                            <p style="font-size:0.8rem; color:var(--text-main);">Countries/territories implementing plans, policies, programs and/or interventions to build sustainable, low-carbon health systems and resilient, green health infrastructure.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Outcome Indicators Column -->
+                <div class="flow-column">
+                    <div class="flow-header green">Outcome Indicators</div>
+                    <div class="outcome-container">
+                        <div class="outcome-box">
+                            <div class="outcome-box-header">
+                                <span class="outcome-code-pill">1.2.5</span>
+                                <span class="pill-badge brown">No OPT mapped</span>
+                            </div>
+                            <p style="font-size:0.8rem; line-height:1.35; margin-bottom:10px;">Number of countries/territories implementing actions to build sustainable low-carbon health systems (national GHG-reduction target/recommendation + ≥1 facility assessed for environmental sustainability).</p>
+                            <p style="font-size:0.72rem; color:#A5C9CC; font-style:italic; border-top:1px solid rgba(255,255,255,0.1); padding-top:6px;">Note: no output indicator (OPT) is currently mapped to this outcome in the 2026–2027 Program Budget compendium — a planning gap flagged by the SP technical working group. Shown here as the thematically closest outcome to this output.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer-num">4</div>
+        </section>
+
+        <!-- SLIDE 5: RESOURCES & PARTNERSHIPS -->
+        <section class="slide" id="slide-5">
+            <header class="slide-header">
+                <h1>Resources & Partnerships — 2026–2027</h1>
+                <p class="subtitle">Funding sources, indicative activity budgets and priority countries drawn from the draft biennial workplan</p>
+                <div class="dots-indicator">
+                    <div class="dot-teal"></div>
+                    <div class="dot-green"></div>
+                </div>
+            </header>
+
+            <div class="resources-top-grid">
+                <!-- Left: Funding Sources -->
+                <div>
+                    <h3 style="font-size:1rem; margin-bottom:12px;">Funding sources engaged</h3>
+                    <div class="funding-grid">
+                        <div class="funding-tile">WMO</div>
+                        <div class="funding-tile">Wellcome Trust</div>
+                        <div class="funding-tile">ATACH</div>
+                        <div class="funding-tile">Green Climate Fund (GCF)</div>
+                        <div class="funding-tile">Adaptation Fund</div>
+                        <div class="funding-tile">Health Care Without Harm</div>
+                        <div class="funding-tile">Netherlands (bilateral)</div>
+                        <div class="funding-tile">PAHO Flexible Funds (FF)</div>
+                    </div>
+                </div>
+
+                <!-- Right: Bar Chart -->
+                <div>
+                    <p style="font-size:0.8rem; color:var(--text-muted); font-style:italic; margin-bottom:12px;">Indicative activity budgets noted in Workplan v1 (USD, thousands) — draft, subject to change during 2026–2027 operational planning</p>
+                    <div class="chart-container">
+                        <div class="chart-row">
+                            <div class="chart-label">Andean Action Plan consultant</div>
+                            <div class="chart-bar-bg"><div class="chart-bar-fill" style="width: 2%;"></div></div>
+                            <div class="chart-val">8</div>
+                        </div>
+                        <div class="chart-row">
+                            <div class="chart-label">HNAP consultants (avg./country)</div>
+                            <div class="chart-bar-bg"><div class="chart-bar-fill" style="width: 5%;"></div></div>
+                            <div class="chart-val">20</div>
+                        </div>
+                        <div class="chart-row">
+                            <div class="chart-label">ATACH community of practice</div>
+                            <div class="chart-bar-bg"><div class="chart-bar-fill" style="width: 12.5%;"></div></div>
+                            <div class="chart-val">50</div>
+                        </div>
+                        <div class="chart-row">
+                            <div class="chart-label">Heat-health EWS (WHO)</div>
+                            <div class="chart-bar-bg"><div class="chart-bar-fill" style="width: 25%;"></div></div>
+                            <div class="chart-val">100</div>
+                        </div>
+                        <div class="chart-row">
+                            <div class="chart-label">Heat-health hub (WMO)</div>
+                            <div class="chart-bar-bg"><div class="chart-bar-fill" style="width: 93.75%;"></div></div>
+                            <div class="chart-val">375</div>
+                        </div>
+                        <div class="chart-x-axis">
+                            <div></div>
+                            <div class="axis-ticks">
+                                <span>0</span><span>50</span><span>100</span><span>150</span><span>200</span><span>250</span><span>300</span><span>350</span><span>400</span>
+                            </div>
+                            <div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom: Countries Grid -->
+            <div class="countries-section">
+                <h3>Priority / focus countries and territories referenced across Outputs 1.2.1–1.2.2</h3>
+                <div class="countries-grid">
+                    <div class="country-tile">ATG</div><div class="country-tile">ARG</div><div class="country-tile">BOL</div><div class="country-tile">BRA</div><div class="country-tile">BLZ</div>
+                    <div class="country-tile">CHL</div><div class="country-tile">COL</div><div class="country-tile">CRI</div><div class="country-tile">CUB</div><div class="country-tile">DMA</div>
+                    <div class="country-tile">DOM</div><div class="country-tile">SLV</div><div class="country-tile">GRD</div><div class="country-tile">GTM</div><div class="country-tile">GUY</div>
+                    <div class="country-tile">HTI</div><div class="country-tile">HND</div><div class="country-tile">JAM</div><div class="country-tile">MEX</div><div class="country-tile">PAN</div>
+                    <div class="country-tile">PRY</div><div class="country-tile">PER</div><div class="country-tile">LCA</div><div class="country-tile">VCT</div><div class="country-tile">SUR</div>
+                    <div class="country-tile">TTO</div><div class="country-tile">TCI</div><div class="country-tile">VEN</div><div class="country-tile">CUW</div><div class="country-tile">KNA</div>
+                </div>
+            </div>
+            <div class="slide-footer-num">5</div>
+        </section>
+
+        <!-- SLIDE 6: BASELINE & TARGET TRACKER -->
+        <section class="slide" id="slide-6">
+            <header class="slide-header">
+                <h1>Baseline & Target Tracker</h1>
+                <p class="subtitle">Indicators from the PAHO Strategic Plan 2026–2031 Compendium — baselines and targets pending validation in 2026</p>
+                <div class="dots-indicator">
+                    <div class="dot-teal"></div>
+                    <div class="dot-green"></div>
+                </div>
+            </header>
+
+            <div class="tracker-table-wrapper">
+                <table class="tracker-table">
+                    <thead>
+                        <tr>
+                            <th>Level</th>
+                            <th>Code</th>
+                            <th>Indicator</th>
+                            <th>Baseline 2025</th>
+                            <th>Target</th>
+                            <th>Frequency</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Outcome</td>
+                            <td><strong>1.2.1</strong></td>
+                            <td>Countries with capacity to address health-related effects of climate change</td>
+                            <td>Pending 2026 validation</td>
+                            <td>2031</td>
+                            <td>Annual</td>
+                        </tr>
+                        <tr>
+                            <td>Outcome</td>
+                            <td><strong>1.2.2</strong></td>
+                            <td>Countries with capacity to monitor and track heat-health effects</td>
+                            <td>Pending 2026 validation</td>
+                            <td>2031</td>
+                            <td>Every 3 years</td>
+                        </tr>
+                        <tr>
+                            <td>Outcome</td>
+                            <td><strong>1.2.5 *</strong></td>
+                            <td>Countries implementing actions for low-carbon health systems</td>
+                            <td>Pending 2026 validation</td>
+                            <td>2031</td>
+                            <td>Every 3 years</td>
+                        </tr>
+                        <tr>
+                            <td>Output</td>
+                            <td><strong>1.2.1.a</strong></td>
+                            <td>Countries with technical cooperation for strategic documents + equity assessment</td>
+                            <td>Pending 2026 validation</td>
+                            <td>2027</td>
+                            <td>Annual</td>
+                        </tr>
+                        <tr>
+                            <td>Output</td>
+                            <td><strong>1.2.1.b</strong></td>
+                            <td>Countries with technical cooperation to strengthen climate/health surveillance</td>
+                            <td>Pending 2026 validation</td>
+                            <td>2027</td>
+                            <td>Annual</td>
+                        </tr>
+                        <tr>
+                            <td>Output</td>
+                            <td><strong>1.2.1.c</strong></td>
+                            <td>Countries implementing plans to prepare health systems for climate change</td>
+                            <td>Pending 2026 validation</td>
+                            <td>2027</td>
+                            <td>Biannual</td>
+                        </tr>
+                        <tr>
+                            <td>Output</td>
+                            <td><strong>1.2.2.a</strong></td>
+                            <td>Countries supported in carbon-emissions assessment of health care facilities</td>
+                            <td>Pending 2026 validation</td>
+                            <td>2027</td>
+                            <td>Annual</td>
+                        </tr>
+                        <tr>
+                            <td>Output</td>
+                            <td><strong>1.2.2.b</strong></td>
+                            <td>Countries implementing low-carbon / resilient health system plans</td>
+                            <td>Pending 2026 validation</td>
+                            <td>2027</td>
+                            <td>Annual</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="callout-box">
+                <p><strong>* 1.2.5 has no output indicator (OPT) currently mapped to it in the 2026–2027 Program Budget compendium — a planning gap flagged by the Strategic Plan technical working group.</strong></p>
+                <p style="margin-top: 4px;">Recommended next step: formally document OPT 1.2.2.a and 1.2.2.b as contributing to 1.2.5 (they already cover its two achievement criteria — facility assessment and low-carbon plans/targets), or define a new OPT under Output 1.2.2 for the national GHG-reduction target criterion, during the next operational planning cycle.</p>
+            </div>
+
+            <div class="tracker-footer-text">
+                <p><i>Data sources to refresh this tracker: PAHO Country Survey on Health and Climate Change · UNFCCC NAP Central & NDC registries · DHE Biennial Workplan · Compendium of Outcome/Output Indicators, SP 2026–2031.</i></p>
+                <p style="margin-top: 2px;"><strong>Next step:</strong> once country-level survey responses are digitized, we could migrate the tracker into a live BI view while keeping this deck as the narrative summary for governance audiences.</p>
+            </div>
+            <div class="slide-footer-num">6</div>
+        </section>
+
+    </main>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 6;
+
+        function updateView() {
+            document.querySelectorAll('.slide').forEach((slide, idx) => {
+                if (idx + 1 === currentSlide) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            document.querySelectorAll('.tab-btn').forEach((btn, idx) => {
+                btn.classList.toggle('active', idx + 1 === currentSlide);
+            });
+        }
+
+        function goToSlide(slideNum) {
+            if (slideNum >= 1 && slideNum <= totalSlides) {
+                currentSlide = slideNum;
+                updateView();
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                updateView();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                currentSlide--;
+                updateView();
+            }
+        }
+
+        // Keybindings for left/right arrow navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+    </script>
+</body>
+</html>
